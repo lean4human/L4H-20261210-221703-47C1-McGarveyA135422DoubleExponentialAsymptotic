@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221703-47C1-McGarveyA135422DoubleExponentialAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove McGarvey's conjecture for the sequence of OEIS A135422. With the shift given in exact form by\n$$c=4+\\frac{\\log(\\sqrt{5}\\,\\log\\varphi/\\log 4)}{\\log\\varphi},$$\nshow that\n$$\\lim_{n\\to\\infty}\\frac{\\varphi^{\\varphi^{n-c}}}{a_n}=1.$$\nThe OEIS entry gives the shift by the decimal approximation beginning $3.47348961175710091\\ldots$. The displayed logarithmic expression is the exact specification used in the fixed formalization.",
+          "title": "McGarvey's double-exponential asymptotic conjecture for OEIS A135422",
+          "value": "Establishes the double-exponential equivalent of a nonlinear recurrence with Fibonacci exponents and identifies the precise shift in the exponent."
+        },
+        "zh": {
+          "statement": "证明 McGarvey 对 OEIS A135422 数列提出的猜想。将指数中的平移常数精确表示为\n$$c=4+\\frac{\\log(\\sqrt{5}\\,\\log\\varphi/\\log 4)}{\\log\\varphi},$$\n证明\n$$\\lim_{n\\to\\infty}\\frac{\\varphi^{\\varphi^{n-c}}}{a_n}=1.$$\nOEIS 条目给出了以 $3.47348961175710091\\ldots$ 开头的平移常数近似值。上述对数表达式是固定形式化中的精确定义。",
+          "title": "McGarvey 关于 OEIS A135422 双指数渐近等价的猜想",
+          "value": "确定斐波那契指数非线性递推数列的双指数渐近等价式，并精确刻画指数中的平移常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gerald McGarvey"
+        ],
+        "locator": "OEIS A135422, pinned revision 8, lines 5–6 (definition and conjecture), lines 12–13 (offset and author).",
+        "path": "README.md",
+        "prior_credit": "Gerald McGarvey is credited in the OEIS entry dated December 12, 2007. The pinned OEIS revision contains the conjecture and the decimal shift. The fixed Trureturing proof establishes the limit with an exact logarithmic shift.",
+        "revision": "d4155cabef8f39c9fe9bcba7ea0a78211947aaad",
+        "sha256": "010bec929fe714d2d58235114f5172d23b4967b7c22742d4aa95f7f39bbb63d6"
+      },
+      "state": "preparing",
+      "target_digest": "fafc6dcbd63a61d932a237d0d1f0995551f292d7ce6e1acea405b129598ef537"
+    }
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recurrence begins at index two and uses only indices from one through its predecessor. At index two it gives one, and the source offset and both programs support keeping index zero free.",
+      "clause": "sequence-recurrence",
+      "conclusion": "These hypotheses identify the denominator in the conjectured limit with the positive-index sequence named by the original OEIS entry.",
+      "definitions": "Mathlib's natural Fibonacci function has the two displayed initial values and the displayed addition recurrence. The half-open natural interval from one to the current index gives exactly the summation range in the OEIS entry.",
+      "dependencies": "Natural-number sums and powers, the half-open natural interval and the natural Fibonacci function suffice to state the recurrence. The fixed Trureturing module provides an example of the recursively defined sequence.",
+      "hypotheses": "The target assumes that the first term is one and that each later term is the sum of the powers of its earlier terms with the corresponding Fibonacci exponents. Those conditions are precisely the defining recurrence in the source.",
+      "nonvacuity": "At each positive index beyond one the right side uses finitely many already determined terms, so the recursion constructs a sequence. Equality of two such sequences at all positive indices follows by strong induction.",
+      "quantifiers": "The target quantifies over every natural-valued function on the natural numbers and requires the recurrence at every index from two onward. The source obtains one sequence because its initial condition and recurrence uniquely determine all positive-index values.",
+      "scope_and_credit": "The defining recurrence belongs to Gerald McGarvey's OEIS record. The fixed Trureturing development supplies the later solution and uses zero as an auxiliary value in its own recursive function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The golden ratio exceeds one, so its natural logarithm is positive. The logarithm of four and the argument of the outer logarithm in the shift are also positive.",
+      "clause": "exact-shift",
+      "conclusion": "The exact real number is the shift used in both nested powers in the fixed upstream asymptotic. Its decimal expansion agrees with the digits in the OEIS conjecture.",
+      "definitions": "The shift is four plus the natural logarithm of the product of the square root of five and the natural logarithm of the golden ratio divided by the natural logarithm of four, all divided by the natural logarithm of the golden ratio.",
+      "dependencies": "The target uses Mathlib's real square root, natural logarithm and golden ratio. The fixed Blueprint records the exact shift and the accompanying dossier records the decimal enclosure.",
+      "hypotheses": "The shift is defined using the real golden ratio and the natural logarithm. The target imposes the same sequence hypotheses and fixes this constant independently of the chosen realization of the sequence.",
+      "nonvacuity": "The real expression defines a single value with a nonzero denominator. The rational enclosure recorded in the fixed dossier places it inside the decimal prefix specified in the OEIS entry.",
+      "quantifiers": "A single real shift is fixed for the whole sequence and for all natural indices. This makes the constant in the original asymptotic precise.",
+      "scope_and_credit": "McGarvey's pinned entry gives the decimal approximation for the conjecture. The fixed Trureturing development supplies the exact logarithmic form used in this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For every index from two onward the summand at index one is one, and the first term is itself one. The denominator is therefore positive on all positive indices, which are eventual for this filter.",
+      "clause": "quotient-limit",
+      "conclusion": "The positive conjecture asserts that the specified quotient tends to one. The frozen target places the nested golden-ratio power in the numerator and the sequence value in the denominator, exactly as in the OEIS comment.",
+      "definitions": "The numerator is the golden ratio raised to the golden ratio raised to the real index minus the shift. The denominator is the natural sequence term cast to the reals, and the limit is taken in the real topology.",
+      "dependencies": "The proposition uses real exponentiation, real division and the natural and real filters. The fixed upstream theorem supplies convergence for the canonical sequence, and the submission transfers convergence using eventual equality.",
+      "hypotheses": "The hypotheses are the first term and the recurrence at every index from two onward. The real shift is fixed by the preceding definition, and casts from the natural index and the sequence values give the stated real quotient.",
+      "nonvacuity": "The recursion supplies an actual sequence, and all realizations agree on the positive indices. Eventual equality transfers the fixed-sequence limit to the universally quantified function in the target.",
+      "quantifiers": "For every sequence satisfying the defining recurrence, convergence is along the natural numbers tending to infinity. The filter at the top of the natural numbers expresses precisely this index quantifier.",
+      "scope_and_credit": "The quotient limit is the conjecture in Gerald McGarvey's OEIS entry. Trureturing's Blueprint Theorem 1.3 and the fixed Lean declaration record a later proof in the same direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3aebd6a9290559279f983525a751cd6f9aaa9d3d3d6ac27fd4c6cdb97ab6416e",
+  "repository": "lean4human/L4H-20261210-221703-47C1-McGarveyA135422DoubleExponentialAsymptotic",
+  "reviewer_operation": "site-review-jsb2IJa0s58HrIs-yyX0DS5ADqq1hjB51I2Ij-CkkF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the entire thirteen-line record of the pinned OEIS entry. Line five defines the sequence, line six states the only conjecture and supplies its decimal shift, line ten identifies the Fibonacci and golden ratio references, and lines twelve and thirteen record the offset and entry authorship. The data and programs confirm the positive-index recurrence. The frozen README states that the exact logarithmic expression comes from the fixed formalization, and the frozen Lean target expresses the entire quotient limit. The later Blueprint resolution covers that limit. The record includes no independent open subquestion.",
+  "source_digest": "010bec929fe714d2d58235114f5172d23b4967b7c22742d4aa95f7f39bbb63d6",
+  "target_id": "proposition"
+}

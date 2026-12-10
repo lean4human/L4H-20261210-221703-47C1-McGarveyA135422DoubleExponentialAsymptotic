@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$, $F_1=1$, and $F_{j+2}=F_j+F_{j+1}$ for every integer $j\\ge 0$. Let $a_n$ be a sequence of natural numbers on the positive integers defined by\n$$a_1=1,\\qquad a_n=\\sum_{k=1}^{n-1}a_k^{F_{n-k}}\\quad(n\\ge 2).$$\nLet $\\varphi=(1+\\sqrt{5})/2$ be the golden ratio and let $\\log$ be the natural logarithm. The limit is taken as the natural-number index tends to infinity, with both nested powers and division over the reals. The value of the sequence at index zero is irrelevant.",
+      "id": "sequence-recurrence",
+      "lean_fragment": "  ∀ a : ℕ → ℕ, a 1 = 1 →\n    (∀ n : ℕ, 2 ≤ n →\n      a n = ∑ k ∈ Finset.Ico 1 n, a k ^ Nat.fib (n - k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove McGarvey's conjecture for the sequence of OEIS A135422. With the shift given in exact form by\n$$c=4+\\frac{\\log(\\sqrt{5}\\,\\log\\varphi/\\log 4)}{\\log\\varphi},$$",
+      "id": "exact-shift",
+      "lean_fragment": "    let c : ℝ :=\n      4 + Real.log (Real.sqrt 5 * Real.log Real.goldenRatio / Real.log 4) /\n        Real.log Real.goldenRatio",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "show that\n$$\\lim_{n\\to\\infty}\\frac{\\varphi^{\\varphi^{n-c}}}{a_n}=1.$$\nThe OEIS entry gives the shift by the decimal approximation beginning $3.47348961175710091\\ldots$. The displayed logarithmic expression is the exact specification used in the fixed formalization.",
+      "id": "quotient-limit",
+      "lean_fragment": "    Filter.Tendsto\n      (fun n : ℕ => Real.goldenRatio ^ (Real.goldenRatio ^ ((n : ℝ) - c)) /\n        (a n : ℝ))\n      Filter.atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4155cabef8f39c9fe9bcba7ea0a78211947aaad",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the shift by a real expression involving natural logarithms and states that the proposed double exponential divided by the sequence tends to one along the natural indices. This gives an exact form of the conjecture for the full recurrence.",
+      "credit": "Gerald McGarvey is the credited author of OEIS entry A135422, dated December 12, 2007. The pinned eighth revision records the conjecture and its decimal shift. Trureturing's later Blueprint Theorem 1.3 and its fixed Lean declaration give the proof with the exact logarithmic shift.",
+      "motivation": "McGarvey's recurrence raises earlier terms to Fibonacci powers. The conjecture asks whether a double exponential with the golden ratio and a fixed shift captures its growth with relative error tending to zero.",
+      "statement": "Prove McGarvey's conjecture for the sequence of OEIS A135422. With the shift given in exact form by\n$$c=4+\\frac{\\log(\\sqrt{5}\\,\\log\\varphi/\\log 4)}{\\log\\varphi},$$\nshow that\n$$\\lim_{n\\to\\infty}\\frac{\\varphi^{\\varphi^{n-c}}}{a_n}=1.$$\nThe OEIS entry gives the shift by the decimal approximation beginning $3.47348961175710091\\ldots$. The displayed logarithmic expression is the exact specification used in the fixed formalization.",
+      "title": "McGarvey's double-exponential asymptotic conjecture for OEIS A135422"
+    },
+    "zh": {
+      "contribution": "形式化用自然对数给出平移常数的精确表达式，并断言双指数式除以数列对应项所得的商沿自然数下标趋于一。这刻画了完整递推数列的渐近行为。",
+      "credit": "杰拉尔德·麦加维是整数数列在线百科全书条目 A135422 的署名作者，条目署名日期为二〇〇七年十二月十二日。固定第八版载有猜想和平移量的十进制近似。Trureturing 后续的蓝图定理一点三及其固定的 Lean 声明给出了采用精确对数平移量的证明。",
+      "motivation": "麦加维的递推式以斐波那契数为指数，对此前各项取幂。猜想要确定以黄金比例为底、指数带固定平移的双指数式能否以趋于零的相对误差刻画数列的增长。",
+      "statement": "证明 McGarvey 对 OEIS A135422 数列提出的猜想。将指数中的平移常数精确表示为\n$$c=4+\\frac{\\log(\\sqrt{5}\\,\\log\\varphi/\\log 4)}{\\log\\varphi},$$\n证明\n$$\\lim_{n\\to\\infty}\\frac{\\varphi^{\\varphi^{n-c}}}{a_n}=1.$$\nOEIS 条目给出了以 $3.47348961175710091\\ldots$ 开头的平移常数近似值。上述对数表达式是固定形式化中的精确定义。",
+      "title": "McGarvey 关于 OEIS A135422 双指数渐近等价的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221703-47C1-McGarveyA135422DoubleExponentialAsymptotic",
+  "review_scope": {
+    "boundary_cases": "The initial value is at index one. Every summand at later indices has a strictly smaller positive index, and the denominator is positive at every positive index. The auxiliary zero index is immaterial.",
+    "correspondence": {
+      "conclusion": "The real quotient with nested golden-ratio powers in the numerator and the real cast of the sequence in the denominator tends to one along the natural-number index.",
+      "correspondence": "The half-open sum has the source bounds and Fibonacci exponents. The recurrence fixes all positive indices, and the exact shift agrees with the printed decimal prefix. Natural-index convergence ignores the freely chosen value at zero.",
+      "definitions": "The frozen target uses the natural Fibonacci function, the real golden ratio and the real natural logarithm. It specifies the source's decimal shift by the exact logarithmic expression recorded in the fixed Blueprint.",
+      "hypotheses": "The sequence takes natural values, starts at one with value one and satisfies the Fibonacci-exponent sum at every index from two onward.",
+      "reviewer": "site-review-jsb2IJa0s58HrIs-yyX0DS5ADqq1hjB51I2Ij-CkkF8",
+      "scope": "The target covers the one conjecture in the pinned OEIS entry. The recurrence, numerical terms, programs and cross-references support that conjecture, and the full entry contains no independent conjectural subquestion.",
+      "source_statement": "The fixed eighth revision of OEIS A135422 defines the recurrence on line five and asks whether the stated double exponential divided by the sequence tends to one on line six."
+    },
+    "dependencies": "The frozen proposition uses Mathlib's finite sums, Fibonacci numbers, golden ratio, real powers and filters. Its existing resolution is recorded by Trureturing's fixed Blueprint Theorem 1.3 and corresponding Lean theorem.",
+    "domains": "The sequence and Fibonacci exponents use natural numbers. The shift, the nested powers in the numerator, the quotient and its limit are real.",
+    "nonvacuity": "The finite recurrence defines the positive-index sequence recursively. The upstream definition realizes it, and strong induction shows that all functions satisfying the hypotheses agree on the positive indices.",
+    "preparer": "site-publication-d4155cabef8f39c9fe9bcba7ea0a78211947aaad",
+    "reviewer": "site-review-jsb2IJa0s58HrIs-yyX0DS5ADqq1hjB51I2Ij-CkkF8",
+    "source_sha256": "010bec929fe714d2d58235114f5172d23b4967b7c22742d4aa95f7f39bbb63d6",
+    "target_digest": "fafc6dcbd63a61d932a237d0d1f0995551f292d7ce6e1acea405b129598ef537"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gerald McGarvey"
+    ],
+    "locator": "OEIS A135422, pinned revision 8, lines 5–6 (definition and conjecture), lines 12–13 (offset and author).",
+    "path": "README.md",
+    "prior_credit": "Gerald McGarvey is credited in the OEIS entry dated December 12, 2007. The pinned OEIS revision contains the conjecture and the decimal shift. The fixed Trureturing proof establishes the limit with an exact logarithmic shift.",
+    "revision": "d4155cabef8f39c9fe9bcba7ea0a78211947aaad",
+    "sha256": "010bec929fe714d2d58235114f5172d23b4967b7c22742d4aa95f7f39bbb63d6"
+  },
+  "source_digest": "010bec929fe714d2d58235114f5172d23b4967b7c22742d4aa95f7f39bbb63d6",
+  "sources": {
+    "README.md": {
+      "sha256": "010bec929fe714d2d58235114f5172d23b4967b7c22742d4aa95f7f39bbb63d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Intervals\nimport Mathlib.Analysis.SpecialFunctions.Pow.Continuity\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.NumberTheory.Real.GoldenRatio\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\n\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ, a 1 = 1 →\n    (∀ n : ℕ, 2 ≤ n →\n      a n = ∑ k ∈ Finset.Ico 1 n, a k ^ Nat.fib (n - k)) →\n    let c : ℝ :=\n      4 + Real.log (Real.sqrt 5 * Real.log Real.goldenRatio / Real.log 4) /\n        Real.log Real.goldenRatio\n    Filter.Tendsto\n      (fun n : ℕ => Real.goldenRatio ^ (Real.goldenRatio ^ ((n : ℝ) - c)) /\n        (a n : ℝ))\n      Filter.atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "fafc6dcbd63a61d932a237d0d1f0995551f292d7ce6e1acea405b129598ef537"
+  },
+  "target_id": "proposition"
+}

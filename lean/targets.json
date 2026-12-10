@@ -24,6 +24,30 @@
           "value": "确定斐波那契指数非线性递推数列的双指数渐近等价式，并精确刻画指数中的平移常数。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial value is at index one. Every summand at later indices has a strictly smaller positive index, and the denominator is positive at every positive index. The auxiliary zero index is immaterial.",
+        "correspondence": {
+          "conclusion": "The real quotient with nested golden-ratio powers in the numerator and the real cast of the sequence in the denominator tends to one along the natural-number index.",
+          "correspondence": "The half-open sum has the source bounds and Fibonacci exponents. The recurrence fixes all positive indices, and the exact shift agrees with the printed decimal prefix. Natural-index convergence ignores the freely chosen value at zero.",
+          "definitions": "The frozen target uses the natural Fibonacci function, the real golden ratio and the real natural logarithm. It specifies the source's decimal shift by the exact logarithmic expression recorded in the fixed Blueprint.",
+          "hypotheses": "The sequence takes natural values, starts at one with value one and satisfies the Fibonacci-exponent sum at every index from two onward.",
+          "reviewer": "site-review-jsb2IJa0s58HrIs-yyX0DS5ADqq1hjB51I2Ij-CkkF8",
+          "scope": "The target covers the one conjecture in the pinned OEIS entry. The recurrence, numerical terms, programs and cross-references support that conjecture, and the full entry contains no independent conjectural subquestion.",
+          "source_statement": "The fixed eighth revision of OEIS A135422 defines the recurrence on line five and asks whether the stated double exponential divided by the sequence tends to one on line six."
+        },
+        "dependencies": "The frozen proposition uses Mathlib's finite sums, Fibonacci numbers, golden ratio, real powers and filters. Its existing resolution is recorded by Trureturing's fixed Blueprint Theorem 1.3 and corresponding Lean theorem.",
+        "domains": "The sequence and Fibonacci exponents use natural numbers. The shift, the nested powers in the numerator, the quotient and its limit are real.",
+        "evidence": {
+          "audit_sha256": "b626a6e1573f3394a188cae1439a15a026ebf20fdfea84001707955c19c9dcbf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3aebd6a9290559279f983525a751cd6f9aaa9d3d3d6ac27fd4c6cdb97ab6416e"
+        },
+        "nonvacuity": "The finite recurrence defines the positive-index sequence recursively. The upstream definition realizes it, and strong induction shows that all functions satisfying the hypotheses agree on the positive indices.",
+        "preparer": "site-publication-d4155cabef8f39c9fe9bcba7ea0a78211947aaad",
+        "reviewer": "site-review-jsb2IJa0s58HrIs-yyX0DS5ADqq1hjB51I2Ij-CkkF8",
+        "source_sha256": "010bec929fe714d2d58235114f5172d23b4967b7c22742d4aa95f7f39bbb63d6",
+        "target_digest": "fafc6dcbd63a61d932a237d0d1f0995551f292d7ce6e1acea405b129598ef537"
+      },
       "source": {
         "authors": [
           "Gerald McGarvey"
@@ -34,7 +58,7 @@
         "revision": "d4155cabef8f39c9fe9bcba7ea0a78211947aaad",
         "sha256": "010bec929fe714d2d58235114f5172d23b4967b7c22742d4aa95f7f39bbb63d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fafc6dcbd63a61d932a237d0d1f0995551f292d7ce6e1acea405b129598ef537"
     }
   }
